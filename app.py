@@ -691,7 +691,7 @@ if menu_aktif == "dashboard":
                 separators=SEPARATOR_ID,
                 font=dict(family="Inter", size=10, color="#263746")
             )
-            st.plotly_chart(fig1, use_container_width=True)
+            st.plotly_chart(fig1, use_container_width=True, theme=None)
 
     with col_graph2:
         with st.container(border=True):
@@ -701,13 +701,13 @@ if menu_aktif == "dashboard":
                 LABEL_KATEGORI["SENDIRI"]: "#4A90E2",
                 LABEL_KATEGORI["YATIM"]: YELLOW,
             })
-            st.plotly_chart(fig_kategori, use_container_width=True)
+            st.plotly_chart(fig_kategori, use_container_width=True, theme=None)
 
     with col_graph3:
         with st.container(border=True):
             st.markdown('<div class="chart-title">Proporsi Jenis Kelamin</div>', unsafe_allow_html=True)
             fig_gender = buat_donut("Gender_Label", {"Perempuan": NAVY, "Laki-laki": YELLOW})
-            st.plotly_chart(fig_gender, use_container_width=True)
+            st.plotly_chart(fig_gender, use_container_width=True, theme=None)
 
     with st.container(border=True):
         st.markdown('<div class="chart-title">Top 10 Wilayah Terbanyak (Berdasarkan Jenis Kelamin)</div>', unsafe_allow_html=True)
@@ -731,7 +731,7 @@ if menu_aktif == "dashboard":
             font=dict(family="Inter", size=10, color="#263746")
         )
         fig2.update_traces(textposition="outside", textfont=dict(color=NAVY, size=9))
-        st.plotly_chart(fig2, use_container_width=True)
+        st.plotly_chart(fig2, use_container_width=True, theme=None)
         if len(top_10) > 10:
             st.caption("Menampilkan lebih dari 10 wilayah karena ada wilayah dengan jumlah peserta sama di peringkat ke-10.")
 
@@ -782,7 +782,7 @@ if menu_aktif == "dashboard":
                 title_text="Estimasi Rasio Manfaat (%)", ticksuffix="%", showgrid=False, automargin=True,
                 range=[0, 100], dtick=25, secondary_y=True
             )
-            st.plotly_chart(fig_combo, use_container_width=True)
+            st.plotly_chart(fig_combo, use_container_width=True, theme=None)
             st.caption("Nilai dihitung dari nilai tengah rentang gaji pokok dan pensiun pokok per golongan (estimasi).")
         else:
             st.info("Data iuran dan rasio manfaat belum tersedia.")
